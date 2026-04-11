@@ -202,6 +202,12 @@ export default function Contact() {
             link: "https://linkedin.com/in/justine-liwanag-b2250b25b"
         },
         {
+            icon: "🐱",
+            title: "GitHub",
+            value: "github.com/LiwanagJustine",
+            link: "https://github.com/LiwanagJustine"
+        },
+        {
             icon: "📘",
             title: "Facebook",
             value: "facebook.com/justine.liwanag",

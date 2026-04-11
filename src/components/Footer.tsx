@@ -14,6 +14,12 @@ export default function Footer() {
             color: "hover:text-blue-400"
         },
         {
+            name: "GitHub",
+            icon: "🐱",
+            url: "https://github.com/LiwanagJustine",
+            color: "hover:text-slate-400"
+        },
+        {
             name: "Facebook",
             icon: "📘",
             url: "https://www.facebook.com/justine.liwanag.795271",
@@ -129,7 +135,7 @@ export default function Footer() {
                                 </div>
                                 <div className="flex items-center space-x-3">
                                     <a
-                                        href="/docs/Justine-Liwanag-CV.pdf"
+                                        href="/docs/Justine_Liwanag_CV.pdf"
                                         download
                                         className="cursor-pointer px-4 py-2 bg-gradient-to-r from-blue-600 to-purple-600 text-white rounded-lg font-medium shadow hover:scale-105 transition"
                                     >

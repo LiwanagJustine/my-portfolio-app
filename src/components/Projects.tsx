@@ -75,7 +75,8 @@ export default function Projects() {
             image: "/images/project/plantshop.png",
             category: "nextjs",
             technologies: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL", "Node.js", "JsonWebTokens"],
-            featured: true
+            featured: true,
+            liveUrl: null
         },
         {
             id: 2,
@@ -84,7 +85,8 @@ export default function Projects() {
             image: null,
             category: "angular",
             technologies: ["Angular", "TypeScript", "Angular Material", "CSS", "HTML", "C#.Net", "PostgreSQL"],
-            featured: true
+            featured: true,
+            liveUrl: null
         },
         {
             id: 3,
@@ -93,7 +95,8 @@ export default function Projects() {
             image: null,
             category: "angular",
             technologies: ["Angular", "TypeScript", "Angular Material", "HTML", "CSS", "Node.js", "PostgreSQL"],
-            featured: true
+            featured: true,
+            liveUrl: null
         },
         {
             id: 4,
@@ -102,7 +105,8 @@ export default function Projects() {
             image: "/images/project/reactportfolio.png",
             category: "react",
             technologies: ["React", "Tailwind CSS", "TypeScript", "EmailJS"],
-            featured: false
+            featured: false,
+            liveUrl: null
         },
         {
             id: 5,
@@ -111,7 +115,18 @@ export default function Projects() {
             image: "/images/project/porfolio.png",
             category: "nextjs",
             technologies: ["Next.js", "TypeScript", "Tailwind CSS", "CSS Animations", "EmailJS"],
-            featured: true
+            featured: true,
+            liveUrl: null
+        },
+        {
+            id: 6,
+            title: "DSU Ice Breaker Games",
+            description: "A simple web app built for DSU ice breaker activities, featuring lightweight party-style games that are easy to run during events and group sessions. I used Angular and TypeScript for the frontend, Tailwind CSS for styling, Node.js for backend support, and Supabase with PostgreSQL for data handling and deployment on Vercel.",
+            image: "/images/project/icebreaker.png",
+            category: "angular",
+            technologies: ["Angular", "Tailwind CSS", "TypeScript", "Node.js", "Vercel", "Supabase", "PostgreSQL"],
+            featured: true,
+            liveUrl: "https://ice-breaker-games.vercel.app/"
         }
     ];
 
@@ -137,6 +152,9 @@ export default function Projects() {
             'CSS': 'bg-blue-600',
             'HTML': 'bg-orange-500',
             'Node.js': 'bg-green-500',
+            'Vercel': 'bg-slate-900',
+            'Supabase': 'bg-emerald-500',
+            'PostgreSQL': 'bg-sky-700',
             'MongoDB': 'bg-green-600',
             'Chart.js': 'bg-pink-500',
             'Angular Material': 'bg-indigo-500',
@@ -251,6 +269,7 @@ export default function Projects() {
                                     : 'bg-gradient-to-br from-gray-200 to-gray-300'
                                     }`}>
                                     {project.image ? (
+                                        // eslint-disable-next-line @next/next/no-img-element
                                         <img
                                             src={project.image}
                                             alt={project.title}
@@ -325,6 +344,22 @@ export default function Projects() {
                                             </span>
                                         ))}
                                     </div>
+
+                                    {project.liveUrl && (
+                                        <div className="mt-5">
+                                            <a
+                                                href={project.liveUrl}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-cyan-500/20 transition-all duration-300 hover:scale-105 hover:shadow-cyan-500/35"
+                                            >
+                                                View Live Site
+                                                <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5h5m0 0v5m0-5L10 14m-4 5h13" />
+                                                </svg>
+                                            </a>
+                                        </div>
+                                    )}
                                 </div>
                             </div>
                         ))}
