@@ -34,7 +34,7 @@ export default function Footer() {
         {
             name: "Phone",
             icon: "📱",
-            url: "tel:+639207018305",
+            url: "tel:+639760485926",
             color: "hover:text-green-400"
         }
     ];
@@ -126,7 +126,7 @@ export default function Footer() {
                                 <div className="flex items-center space-x-3">
                                     <span className="text-green-400">📱</span>
                                     <span className={`text-sm transition-colors duration-300 ${theme === 'dark' ? 'text-slate-400' : 'text-gray-600'
-                                        }`}>+63 920 701 8305</span>
+                                        }`}>+63 976 048 5926</span>
                                 </div>
                                 <div className="flex items-center space-x-3">
                                     <span className="text-blue-400">📍</span>

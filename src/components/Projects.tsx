@@ -16,9 +16,8 @@ export default function Projects() {
             ([entry]) => {
                 if (entry.isIntersecting) {
                     setIsVisible(true);
-                } else {
-                    // Reset animation when element leaves viewport
-                    setIsVisible(false);
+                    // Keep the section visible after its first reveal.
+                    observer.unobserve(entry.target);
                 }
             },
             {

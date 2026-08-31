@@ -13,9 +13,8 @@ export default function About() {
             ([entry]) => {
                 if (entry.isIntersecting) {
                     setIsVisible(true);
-                } else {
-                    // Reset animation when element leaves viewport
-                    setIsVisible(false);
+                    // Keep the section visible after its first reveal.
+                    observer.unobserve(entry.target);
                 }
             },
             { threshold: 0.2, rootMargin: '50px' }

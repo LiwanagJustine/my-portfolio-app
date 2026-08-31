@@ -40,9 +40,8 @@ export default function Contact() {
             ([entry]) => {
                 if (entry.isIntersecting) {
                     setIsVisible(true);
-                } else {
-                    // Reset animation when element leaves viewport
-                    setIsVisible(false);
+                    // Keep the section visible after its first reveal.
+                    observer.unobserve(entry.target);
                 }
             },
             { threshold: 0.2, rootMargin: '50px' }
@@ -192,8 +191,8 @@ export default function Contact() {
         {
             icon: "📱",
             title: "Phone",
-            value: "+63 920 701 8305",
-            link: "tel:+639207018305"
+            value: "+63 976 048 5926",
+            link: "tel:+639760485926"
         },
         {
             icon: "💼",

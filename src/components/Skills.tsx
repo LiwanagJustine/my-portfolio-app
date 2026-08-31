@@ -11,16 +11,15 @@ export default function Skills() {
     const { theme } = useTheme();
 
     useEffect(() => {
+        let progressTimer: ReturnType<typeof setTimeout> | undefined;
         const observer = new IntersectionObserver(
             ([entry]) => {
                 if (entry.isIntersecting) {
                     setIsVisible(true);
                     // Trigger progress bar animations after section becomes visible
-                    setTimeout(() => setProgressAnimated(true), 800);
-                } else {
-                    // Reset animations when element leaves viewport
-                    setIsVisible(false);
-                    setProgressAnimated(false);
+                    progressTimer = setTimeout(() => setProgressAnimated(true), 800);
+                    // Keep the section visible after its first reveal.
+                    observer.unobserve(entry.target);
                 }
             },
             { threshold: 0.2, rootMargin: '50px' }
@@ -30,7 +29,10 @@ export default function Skills() {
             observer.observe(sectionRef.current);
         }
 
-        return () => observer.disconnect();
+        return () => {
+            observer.disconnect();
+            if (progressTimer) clearTimeout(progressTimer);
+        };
     }, []);
 
     const skillCategories = {
@@ -39,12 +41,12 @@ export default function Skills() {
             icon: "🎨",
             skills: [
                 { name: "React", level: 80, color: "from-blue-400 to-blue-600", years: "1+" },
-                { name: "Angular", level: 85, color: "from-red-400 to-red-600", years: "2+" },
+                { name: "Angular", level: 85, color: "from-red-400 to-red-600", years: "3+" },
                 { name: "Next.js", level: 80, color: "from-gray-700 to-gray-900", years: "1+" },
-                { name: "TypeScript", level: 85, color: "from-blue-500 to-blue-700", years: "2+" },
-                { name: "JavaScript", level: 85, color: "from-yellow-400 to-yellow-600", years: "2+" },
-                { name: "HTML5", level: 95, color: "from-orange-400 to-orange-600", years: "2+" },
-                { name: "CSS3", level: 85, color: "from-blue-400 to-blue-600", years: "2+" },
+                { name: "TypeScript", level: 85, color: "from-blue-500 to-blue-700", years: "3+" },
+                { name: "JavaScript", level: 85, color: "from-yellow-400 to-yellow-600", years: "3+" },
+                { name: "HTML5", level: 95, color: "from-orange-400 to-orange-600", years: "3+" },
+                { name: "CSS3", level: 85, color: "from-blue-400 to-blue-600", years: "3+" },
                 { name: "Tailwind CSS", level: 85, color: "from-cyan-400 to-cyan-600", years: "1+" }
             ]
         },
@@ -52,8 +54,8 @@ export default function Skills() {
             title: "Tools & Technologies",
             icon: "🛠️",
             skills: [
-                { name: "Git & GitHub", level: 85, color: "from-gray-600 to-gray-800", years: "2+" },
-                { name: "VS Code", level: 95, color: "from-blue-500 to-blue-700", years: "2+" },
+                { name: "Git & GitHub", level: 85, color: "from-gray-600 to-gray-800", years: "3+" },
+                { name: "VS Code", level: 95, color: "from-blue-500 to-blue-700", years: "3+" },
                 { name: "Vite", level: 80, color: "from-purple-500 to-purple-700", years: "1+" },
                 { name: "npm", level: 85, color: "from-red-500 to-red-700", years: "2+" },
                 { name: "Chrome DevTools", level: 85, color: "from-green-400 to-green-600", years: "2+" },
@@ -67,9 +69,9 @@ export default function Skills() {
                 { name: "Responsive Design", level: 90, color: "from-emerald-400 to-emerald-600", years: "2+" },
                 { name: "Component Architecture", level: 85, color: "from-blue-400 to-blue-600", years: "2+" },
                 { name: "State Management", level: 85, color: "from-purple-400 to-purple-600", years: "1+" },
-                { name: "API Integration", level: 80, color: "from-cyan-400 to-cyan-600", years: "1+" },
-                { name: "Performance Optimization", level: 75, color: "from-green-400 to-green-600", years: "1+" },
-                { name: "Accessibility", level: 78, color: "from-indigo-400 to-indigo-600", years: "1+" },
+                { name: "API Integration", level: 80, color: "from-cyan-400 to-cyan-600", years: "2+" },
+                { name: "Performance Optimization", level: 75, color: "from-green-400 to-green-600", years: "2+" },
+                { name: "Accessibility", level: 78, color: "from-indigo-400 to-indigo-600", years: "2+" },
             ]
         }
     };
