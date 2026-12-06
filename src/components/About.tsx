@@ -1,208 +1,71 @@
-"use client";
+import { ArrowUpRight, Download } from "lucide-react";
+import { site } from "@/data/site";
+import Reveal from "./ui/Reveal";
+import SectionHeading from "./ui/SectionHeading";
+import TiltPhoto from "./ui/TiltPhoto";
 
-import { useState, useEffect, useRef } from "react";
-import { useTheme } from "@/contexts/ThemeContext";
+const process = [
+    ["Plan", "Break features into user stories and component mockups."],
+    ["Build", "Reusable components in short sprints with Angular and React."],
+    ["Refine", "Iterate on code quality, UX details and polish every sprint."],
+    ["Ship", "Code review, testing, and delivery through CI/CD."],
+];
 
 export default function About() {
-    const [isVisible, setIsVisible] = useState(false);
-    const sectionRef = useRef<HTMLElement>(null);
-    const { theme } = useTheme();
-
-    useEffect(() => {
-        const observer = new IntersectionObserver(
-            ([entry]) => {
-                if (entry.isIntersecting) {
-                    setIsVisible(true);
-                    // Keep the section visible after its first reveal.
-                    observer.unobserve(entry.target);
-                }
-            },
-            { threshold: 0.2, rootMargin: '50px' }
-        );
-
-        if (sectionRef.current) {
-            observer.observe(sectionRef.current);
-        }
-
-        return () => observer.disconnect();
-    }, []);
-
     return (
-        <section
-            ref={sectionRef}
-            id="about"
-            className={`min-h-screen py-20 transition-all duration-1000 ${theme === 'dark'
-                ? 'bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900'
-                : 'bg-gradient-to-br from-gray-50 via-white to-gray-100'
-                } ${isVisible ? 'animate-fadeInUp' : 'opacity-0'}`}
-        >
-            <div className="container mx-auto px-6 lg:px-8">
-                <div className="max-w-6xl mx-auto">
-                    {/* Section Header */}
-                    <div className={`text-center mb-16 transition-all duration-700 delay-200 ${isVisible ? 'animate-slideInDown' : 'opacity-0 -translate-y-10'
-                        }`}>
-                        <div className={`inline-flex items-center px-4 py-2 border rounded-full text-sm font-medium mb-8 backdrop-blur-sm animate-pulse-glow ${theme === 'dark'
-                            ? 'bg-purple-500/10 border-purple-500/20 text-purple-400'
-                            : 'bg-purple-50 border-purple-200 text-purple-600'
-                            }`}>
-                            <span className="w-2 h-2 bg-purple-400 rounded-full mr-2"></span>
-                            About Me
-                        </div>
-                        <h2 className={`text-4xl lg:text-6xl font-bold mb-6 leading-tight transition-colors duration-300 ${theme === 'dark' ? 'text-white' : 'text-gray-900'
-                            }`}>
-                            Passionate About
-                            <span className="block bg-gradient-to-r from-purple-400 via-blue-500 to-cyan-400 bg-clip-text text-transparent pb-2">
-                                Creating Excellence
-                            </span>
-                        </h2>
-                        <p className={`text-xl max-w-3xl mx-auto leading-relaxed transition-colors duration-300 ${theme === 'dark' ? 'text-slate-300' : 'text-gray-600'
-                            }`}>
-                            I&apos;m Justine Liwanag, a dedicated frontend developer who transforms ideas into engaging digital experiences
-                            using cutting-edge technologies and agile methodologies.
-                        </p>
-                    </div>
+        <section id="about" className="relative py-24 sm:py-32">
+            <div className="mx-auto max-w-7xl px-6 lg:px-8">
+                <SectionHeading index="01" label="About" title="More than" accent="just code." />
 
-                    <div className="grid lg:grid-cols-2 gap-12 items-center">
-                        {/* Left Side - Personal Info */}
-                        <div className={`space-y-8 transition-all duration-700 delay-400 ${isVisible ? 'animate-slideInLeft' : 'opacity-0 -translate-x-10'
-                            }`}>
-                            <div className={`backdrop-blur-sm border rounded-2xl p-8 hover:animate-hoverFloat transition-all duration-300 ${theme === 'dark'
-                                ? 'bg-slate-800/50 border-slate-700/50 hover:shadow-lg hover:shadow-purple-500/20'
-                                : 'bg-white/80 border-gray-200/50 hover:shadow-lg hover:shadow-purple-500/10'
-                                }`}>
-                                <h3 className={`text-2xl font-bold mb-6 flex items-center transition-colors duration-300 ${theme === 'dark' ? 'text-white' : 'text-gray-900'
-                                    }`}>
-                                    <span className="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center mr-3 animate-bounce">
-                                        <span className="text-white text-sm">👨‍💻</span>
-                                    </span>
-                                    My Journey
-                                </h3>
-                                <p className={`leading-relaxed mb-6 transition-colors duration-300 ${theme === 'dark' ? 'text-slate-300' : 'text-gray-600'
-                                    }`}>
-                                    As a frontend developer, I specialize in creating intuitive, responsive, and performant web applications.
-                                    My passion lies in bridging the gap between design and functionality, ensuring every user interaction
-                                    is meaningful and delightful.
-                                </p>
+                <div className="grid items-center gap-16 lg:grid-cols-[0.8fr_1.2fr] lg:gap-24">
+                    <Reveal>
+                        <TiltPhoto
+                            src={site.photoCasual}
+                            alt="Justine Liwanag smiling in front of a sunset by the sea"
+                            chips={["Angular", "C#.NET", "AWS"]}
+                        />
+                    </Reveal>
 
-                                {/* Skills Grid */}
-                                <div className="grid grid-cols-2 gap-4">
-                                    {[
-                                        { name: 'Angular', color: 'bg-red-500' },
-                                        { name: 'React', color: 'bg-blue-500' },
-                                        { name: 'Next.js', color: 'bg-black' },
-                                        { name: 'TypeScript', color: 'bg-blue-400' },
-                                        { name: 'Tailwind CSS', color: 'bg-cyan-400' },
-                                        { name: 'Node.js', color: 'bg-green-500' }
-                                    ].map((skill, index) => (
-                                        <div
-                                            key={skill.name}
-                                            style={{ animationDelay: `${index * 100}ms` }}
-                                            className={`flex items-center space-x-3 hover:animate-bounceSubtle transition-all duration-200 ${isVisible ? 'animate-staggerFadeIn' : 'opacity-0'
-                                                }`}
-                                        >
-                                            <div className={`w-3 h-3 ${skill.color} rounded-full animate-pulse`}></div>
-                                            <span className={`font-medium transition-colors duration-200 ${theme === 'dark'
-                                                ? 'text-slate-300 hover:text-white'
-                                                : 'text-gray-600 hover:text-gray-900'
-                                                }`}>{skill.name}</span>
-                                        </div>
-                                    ))}
-                                </div>
-                            </div>
-                        </div>
+                    <div>
+                        <Reveal delay={0.05}>
+                            <p className="text-2xl font-medium leading-snug tracking-tight text-zinc-200 sm:text-3xl">
+                                I&apos;m Justine, a frontend developer from Bulacan, Philippines. By day I build enterprise{" "}
+                                <span className="text-gradient font-serif text-[1.1em] italic">Angular</span> apps backed by C#.NET and AWS.
+                                I care about interfaces that feel effortless and code that&apos;s easy for the next person to pick up, which is
+                                why I love mentoring teammates, too.
+                            </p>
+                        </Reveal>
 
-                        {/* Right Side - Agile Methodology */}
-                        <div className={`space-y-8 transition-all duration-700 delay-600 ${isVisible ? 'animate-slideInRight' : 'opacity-0 translate-x-10'
-                            }`}>
-                            <div className={`backdrop-blur-sm border rounded-2xl p-8 hover:animate-hoverFloat transition-all duration-300 ${theme === 'dark'
-                                ? 'bg-slate-800/50 border-slate-700/50 hover:shadow-lg hover:shadow-green-500/20'
-                                : 'bg-white/80 border-gray-200/50 hover:shadow-lg hover:shadow-green-500/10'
-                                }`}>
-                                <h3 className={`text-2xl font-bold mb-6 flex items-center transition-colors duration-300 ${theme === 'dark' ? 'text-white' : 'text-gray-900'
-                                    }`}>
-                                    <span className="w-8 h-8 bg-gradient-to-r from-green-500 to-blue-600 rounded-lg flex items-center justify-center mr-3 animate-bounce" style={{ animationDelay: '200ms' }}>
-                                        <span className="text-white text-sm">⚡</span>
-                                    </span>
-                                    Agile Frontend Development
-                                </h3>
-                                <p className={`leading-relaxed mb-6 transition-colors duration-300 ${theme === 'dark' ? 'text-slate-300' : 'text-gray-600'
-                                    }`}>
-                                    As a frontend developer, I leverage agile methodologies to deliver user-centric interfaces efficiently.
-                                    My approach emphasizes rapid prototyping, iterative UI development, and continuous user feedback integration.
-                                </p>
+                        <Reveal delay={0.1} className="mt-12">
+                            <p className="eyebrow mb-4">How I work</p>
+                            <ol className="divide-y divide-white/10 border-y border-white/10">
+                                {process.map(([title, desc], i) => (
+                                    <li key={title} className="group grid grid-cols-[3rem_6rem_1fr] items-baseline gap-3 py-4 transition-colors hover:bg-white/[0.02]">
+                                        <span className="font-mono text-sm text-violet-400">0{i + 1}</span>
+                                        <span className="font-serif text-2xl italic text-white">{title}</span>
+                                        <span className="text-sm leading-relaxed text-zinc-400">{desc}</span>
+                                    </li>
+                                ))}
+                            </ol>
+                        </Reveal>
 
-                                {/* Agile Process */}
-                                <div className="space-y-4">
-                                    {[
-                                        {
-                                            number: 1,
-                                            title: 'Sprint Planning & UI Design',
-                                            description: 'Breaking UI features into user stories and creating component mockups',
-                                            gradient: 'from-blue-500 to-purple-500'
-                                        },
-                                        {
-                                            number: 2,
-                                            title: 'Component-Driven Development',
-                                            description: 'Building reusable components in short sprints using React/Angular',
-                                            gradient: 'from-purple-500 to-pink-500'
-                                        },
-                                        {
-                                            number: 3,
-                                            title: 'Iterative Development & Refinement',
-                                            description: 'Continuous code improvement, feature enhancement, and UI polish in each sprint',
-                                            gradient: 'from-pink-500 to-cyan-500'
-                                        },
-                                        {
-                                            number: 4,
-                                            title: 'Review & Launch',
-                                            description: 'Final code review, cross-browser testing, and project delivery',
-                                            gradient: 'from-cyan-500 to-green-500'
-                                        }
-                                    ].map((step, index) => (
-                                        <div
-                                            key={step.number}
-                                            style={{ animationDelay: `${index * 150}ms` }}
-                                            className={`flex items-start space-x-4 hover:animate-bounceSubtle transition-all duration-200 ${isVisible ? 'animate-staggerFadeIn' : 'opacity-0'
-                                                }`}
-                                        >
-                                            <div className={`w-8 h-8 bg-gradient-to-r ${step.gradient} rounded-full flex items-center justify-center flex-shrink-0 mt-1 animate-pulse`}>
-                                                <span className="text-white text-xs font-bold">{step.number}</span>
-                                            </div>
-                                            <div>
-                                                <h4 className={`font-semibold mb-1 hover:animate-textGlow transition-colors duration-300 ${theme === 'dark' ? 'text-white' : 'text-gray-900'
-                                                    }`}>{step.title}</h4>
-                                                <p className={`text-sm transition-colors duration-300 ${theme === 'dark' ? 'text-slate-400' : 'text-gray-500'
-                                                    }`}>{step.description}</p>
-                                            </div>
-                                        </div>
-                                    ))}
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    {/* Stats Section */}
-                    <div className={`mt-16 grid grid-cols-2 md:grid-cols-4 gap-8 transition-all duration-700 delay-800 ${isVisible ? 'animate-slideInUp' : 'opacity-0 translate-y-10'
-                        }`}>
-                        {[
-                            { number: '2+', label: 'Years Experience', gradient: 'from-blue-400 to-purple-500' },
-                            { number: '10+', label: 'Projects Completed', gradient: 'from-purple-400 to-pink-500' },
-                            { number: '10+', label: 'Technologies', gradient: 'from-pink-400 to-cyan-500' },
-                            { number: '100%', label: 'Client Satisfaction', gradient: 'from-cyan-400 to-green-500' }
-                        ].map((stat, index) => (
-                            <div
-                                key={stat.label}
-                                style={{ animationDelay: `${index * 100}ms` }}
-                                className={`text-center hover:animate-hoverFloat transition-all duration-300 ${isVisible ? 'animate-staggerFadeIn' : 'opacity-0'
-                                    }`}
+                        <Reveal delay={0.15} className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+                            <a
+                                href={site.cv}
+                                download
+                                className="group inline-flex items-center gap-2 border-b border-white/30 pb-1 text-lg transition hover:border-white"
                             >
-                                <div className={`text-3xl lg:text-4xl font-bold bg-gradient-to-r ${stat.gradient} bg-clip-text text-transparent mb-2 pb-1 leading-tight hover:animate-textGlow`}>
-                                    {stat.number}
-                                </div>
-                                <p className={`text-sm transition-colors duration-300 ${theme === 'dark' ? 'text-slate-400' : 'text-gray-500'
-                                    }`}>{stat.label}</p>
-                            </div>
-                        ))}
+                                <Download className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
+                                Download my CV
+                            </a>
+                            <a
+                                href="#contact"
+                                className="group inline-flex items-center gap-1 text-lg text-zinc-400 transition hover:text-white"
+                            >
+                                Let&apos;s talk
+                                <ArrowUpRight className="h-5 w-5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                            </a>
+                        </Reveal>
                     </div>
                 </div>
             </div>

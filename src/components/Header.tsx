@@ -1,266 +1,102 @@
 "use client";
 
-import { useState } from "react";
-import { useTheme } from "@/contexts/ThemeContext";
+import { useMemo, useState } from "react";
+import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
+import { Menu, X } from "lucide-react";
+import { navLinks, site } from "@/data/site";
+import { useActiveSection } from "@/hooks/useActiveSection";
 
-interface HeaderProps {
-    scrollToSection: (sectionId: string) => void;
-    activeSection: string;
-}
-
-export default function Header({ scrollToSection, activeSection }: HeaderProps) {
-    const [isMenuOpen, setIsMenuOpen] = useState(false);
-    const { theme, toggleTheme } = useTheme();
-
-    // Function to check if a link is active
-    const isActive = (sectionId: string) => {
-        return activeSection === sectionId;
-    };
-
-    // Enhanced scroll function with visual feedback
-    const handleNavClick = (sectionId: string) => {
-        scrollToSection(sectionId);
-        setIsMenuOpen(false);
-
-        // Add visual feedback
-        const button = document.querySelector(`[data-section="${sectionId}"]`) as HTMLElement;
-        if (button) {
-            button.style.transform = 'scale(0.95)';
-            setTimeout(() => {
-                button.style.transform = 'scale(1)';
-            }, 150);
-        }
-    };
+export default function Header() {
+    const [open, setOpen] = useState(false);
+    const ids = useMemo(() => navLinks.map((l) => l.id), []);
+    const active = useActiveSection(ids);
+    const { scrollYProgress } = useScroll();
+    const progress = useSpring(scrollYProgress, { stiffness: 140, damping: 30, mass: 0.3 });
 
     return (
-        <header className={`fixed top-0 left-0 right-0 z-50 backdrop-blur-md border-b transition-colors duration-300 ${theme === 'dark'
-            ? 'bg-slate-950/80 border-slate-800/50'
-            : 'bg-white/80 border-gray-200/50'
-            }`}>
-            <div className="container mx-auto px-6 lg:px-8">
-                <div className="flex items-center justify-between h-16">
-                    {/* Logo */}
-                    <button
-                        onClick={() => handleNavClick('home')}
-                        className="flex items-center space-x-2 cursor-pointer group transition-all duration-300 hover:scale-105"
-                    >
-                        <div className="w-8 h-8 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center group-hover:shadow-lg group-hover:shadow-blue-500/25 transition-all duration-300">
-                            <span className="text-white font-bold text-sm">JL</span>
-                        </div>
-                        <span className={`font-semibold text-lg transition-colors duration-300 ${theme === 'dark' ? 'text-white group-hover:text-blue-400' : 'text-gray-900 group-hover:text-blue-600'
-                            }`}>Justine Liwanag</span>
-                    </button>                    {/* Desktop Navigation */}
-                    <nav className="hidden md:flex items-center space-x-8">
-                        <button
-                            onClick={() => handleNavClick('home')}
-                            className={`cursor-pointer nav-button transition-all duration-300 relative group transform hover:scale-105 ${isActive('home')
-                                ? (theme === 'dark' ? "text-white" : "text-gray-900")
-                                : (theme === 'dark' ? "text-slate-300 hover:text-white" : "text-gray-600 hover:text-gray-900")
-                                }`}
-                        >
-                            Home
-                            <span className={`absolute -bottom-1 left-0 h-0.5 bg-gradient-to-r from-blue-500 to-purple-600 transition-all duration-300 ${isActive('home')
-                                ? "w-full"
-                                : "w-0 group-hover:w-full"
-                                }`}></span>
-                        </button>
-                        <button
-                            onClick={() => handleNavClick('about')}
-                            className={`cursor-pointer nav-button transition-all duration-300 relative group transform hover:scale-105 ${isActive('about')
-                                ? (theme === 'dark' ? "text-white" : "text-gray-900")
-                                : (theme === 'dark' ? "text-slate-300 hover:text-white" : "text-gray-600 hover:text-gray-900")
-                                }`}
-                        >
-                            About
-                            <span className={`absolute -bottom-1 left-0 h-0.5 bg-gradient-to-r from-blue-500 to-purple-600 transition-all duration-300 ${isActive('about')
-                                ? "w-full"
-                                : "w-0 group-hover:w-full"
-                                }`}></span>
-                        </button>
-                        <button
-                            onClick={() => handleNavClick('projects')}
-                            className={`cursor-pointer nav-button transition-all duration-300 relative group transform hover:scale-105 ${isActive('projects')
-                                ? (theme === 'dark' ? "text-white" : "text-gray-900")
-                                : (theme === 'dark' ? "text-slate-300 hover:text-white" : "text-gray-600 hover:text-gray-900")
-                                }`}
-                        >
-                            Projects
-                            <span className={`absolute -bottom-1 left-0 h-0.5 bg-gradient-to-r from-blue-500 to-purple-600 transition-all duration-300 ${isActive('projects')
-                                ? "w-full"
-                                : "w-0 group-hover:w-full"
-                                }`}></span>
-                        </button>
-                        <button
-                            onClick={() => handleNavClick('skills')}
-                            className={`cursor-pointer nav-button transition-all duration-300 relative group transform hover:scale-105 ${isActive('skills')
-                                ? (theme === 'dark' ? "text-white" : "text-gray-900")
-                                : (theme === 'dark' ? "text-slate-300 hover:text-white" : "text-gray-600 hover:text-gray-900")
-                                }`}
-                        >
-                            Skills
-                            <span className={`absolute -bottom-1 left-0 h-0.5 bg-gradient-to-r from-blue-500 to-purple-600 transition-all duration-300 ${isActive('skills')
-                                ? "w-full"
-                                : "w-0 group-hover:w-full"
-                                }`}></span>
-                        </button>
-                        <button
-                            onClick={() => handleNavClick('contact')}
-                            className={`cursor-pointer nav-button transition-all duration-300 relative group transform hover:scale-105 ${isActive('contact')
-                                ? (theme === 'dark' ? "text-white" : "text-gray-900")
-                                : (theme === 'dark' ? "text-slate-300 hover:text-white" : "text-gray-600 hover:text-gray-900")
-                                }`}
-                        >
-                            Contact
-                            <span className={`absolute -bottom-1 left-0 h-0.5 bg-gradient-to-r from-blue-500 to-purple-600 transition-all duration-300 ${isActive('contact')
-                                ? "w-full"
-                                : "w-0 group-hover:w-full"
-                                }`}></span>
-                        </button>
-                    </nav>
+        <>
+            {/* Scroll progress (no React re-renders) */}
+            <motion.div
+                style={{ scaleX: progress }}
+                className="fixed inset-x-0 top-0 z-[60] h-[2px] origin-left bg-gradient-to-r from-violet-500 to-cyan-400"
+            />
 
-                    {/* CTA Button and Theme Toggle */}
-                    <div className="hidden md:flex items-center space-x-4">
-                        {/* Theme Toggle Button */}
-                        <button
-                            onClick={toggleTheme}
-                            className={`p-2 rounded-lg transition-all duration-300 transform hover:scale-105 ${theme === 'dark'
-                                ? 'bg-slate-800/50 hover:bg-slate-700/50 text-yellow-400'
-                                : 'bg-gray-100 hover:bg-gray-200 text-gray-700'
-                                }`}
-                            title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
-                        >
-                            {theme === 'dark' ? (
-                                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fillRule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clipRule="evenodd" />
-                                </svg>
-                            ) : (
-                                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                                    <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
-                                </svg>
-                            )}
-                        </button>
+            <motion.header
+                initial={{ y: -40, opacity: 0 }}
+                animate={{ y: 0, opacity: 1 }}
+                transition={{ duration: 0.7, ease: [0.2, 0.7, 0.2, 1] }}
+                className="fixed inset-x-0 top-4 z-50 flex justify-center px-4"
+            >
+                <div className="w-full max-w-4xl">
+                    <div className="flex items-center justify-between rounded-full border border-white/10 bg-black/60 py-2 pl-5 pr-2 backdrop-blur-xl">
+                        <a href="#home" className="flex items-center gap-2 text-sm font-semibold tracking-tight">
+                            <span className="grid h-7 w-7 place-items-center rounded-full bg-white text-[11px] font-bold text-black">JL</span>
+                            <span className="hidden sm:inline">{site.name}</span>
+                        </a>
 
-                        <button
-                            onClick={() => scrollToSection('contact')}
-                            className="cursor-pointer px-6 py-2 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-medium rounded-lg shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40 transition-all duration-300 transform hover:scale-105"
-                        >
-                            Hire Me
-                        </button>
-                    </div>
-
-                    {/* Mobile Menu Button */}
-                    <button
-                        className={`cursor-pointer md:hidden transition-colors duration-200 ${theme === 'dark' ? 'text-slate-300 hover:text-white' : 'text-gray-600 hover:text-gray-900'
-                            }`}
-                        onClick={() => setIsMenuOpen(!isMenuOpen)}
-                    >
-                        <svg
-                            className="w-6 h-6"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                        >
-                            {isMenuOpen ? (
-                                <path
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    strokeWidth={2}
-                                    d="M6 18L18 6M6 6l12 12"
-                                />
-                            ) : (
-                                <path
-                                    strokeLinecap="round"
-                                    strokeLinejoin="round"
-                                    strokeWidth={2}
-                                    d="M4 6h16M4 12h16M4 18h16"
-                                />
-                            )}
-                        </svg>
-                    </button>
-                </div>                {/* Mobile Navigation */}
-                {isMenuOpen && (
-                    <div className={`md:hidden py-4 border-t transition-colors duration-300 ${theme === 'dark' ? 'border-slate-800/50' : 'border-gray-200/50'
-                        }`}>
-                        <nav className="flex flex-col space-y-4">
-                            <button
-                                onClick={() => scrollToSection('home')}
-                                className={`cursor-pointer transition-colors duration-200 px-2 py-1 text-left ${isActive('home')
-                                    ? (theme === 'dark' ? "text-white" : "text-gray-900")
-                                    : (theme === 'dark' ? "text-slate-300 hover:text-white" : "text-gray-600 hover:text-gray-900")
-                                    }`}
-                            >
-                                Home
-                            </button>
-                            <button
-                                onClick={() => scrollToSection('about')}
-                                className={`cursor-pointer transition-colors duration-200 px-2 py-1 text-left ${isActive('about')
-                                    ? (theme === 'dark' ? "text-white" : "text-gray-900")
-                                    : (theme === 'dark' ? "text-slate-300 hover:text-white" : "text-gray-600 hover:text-gray-900")
-                                    }`}
-                            >
-                                About
-                            </button>
-                            <button
-                                onClick={() => scrollToSection('projects')}
-                                className={`cursor-pointer transition-colors duration-200 px-2 py-1 text-left ${isActive('projects')
-                                    ? (theme === 'dark' ? "text-white" : "text-gray-900")
-                                    : (theme === 'dark' ? "text-slate-300 hover:text-white" : "text-gray-600 hover:text-gray-900")
-                                    }`}
-                            >
-                                Projects
-                            </button>
-                            <button
-                                onClick={() => scrollToSection('skills')}
-                                className={`cursor-pointer transition-colors duration-200 px-2 py-1 text-left ${isActive('skills')
-                                    ? (theme === 'dark' ? "text-white" : "text-gray-900")
-                                    : (theme === 'dark' ? "text-slate-300 hover:text-white" : "text-gray-600 hover:text-gray-900")
-                                    }`}
-                            >
-                                Skills
-                            </button>
-                            <button
-                                onClick={() => scrollToSection('contact')}
-                                className={`cursor-pointer transition-colors duration-200 px-2 py-1 text-left ${isActive('contact')
-                                    ? (theme === 'dark' ? "text-white" : "text-gray-900")
-                                    : (theme === 'dark' ? "text-slate-300 hover:text-white" : "text-gray-600 hover:text-gray-900")
-                                    }`}
-                            >
-                                Contact
-                            </button>
-
-                            {/* Mobile Theme Toggle */}
-                            <button
-                                onClick={toggleTheme}
-                                className={`flex items-center space-x-2 px-2 py-1 transition-colors duration-200 ${theme === 'dark' ? 'text-slate-300 hover:text-white' : 'text-gray-600 hover:text-gray-900'
-                                    }`}
-                            >
-                                {theme === 'dark' ? (
-                                    <>
-                                        <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                                            <path fillRule="evenodd" d="M10 2a1 1 0 011 1v1a1 1 0 11-2 0V3a1 1 0 011-1zm4 8a4 4 0 11-8 0 4 4 0 018 0zm-.464 4.95l.707.707a1 1 0 001.414-1.414l-.707-.707a1 1 0 00-1.414 1.414zm2.12-10.607a1 1 0 010 1.414l-.706.707a1 1 0 11-1.414-1.414l.707-.707a1 1 0 011.414 0zM17 11a1 1 0 100-2h-1a1 1 0 100 2h1zm-7 4a1 1 0 011 1v1a1 1 0 11-2 0v-1a1 1 0 011-1zM5.05 6.464A1 1 0 106.465 5.05l-.708-.707a1 1 0 00-1.414 1.414l.707.707zm1.414 8.486l-.707.707a1 1 0 01-1.414-1.414l.707-.707a1 1 0 011.414 1.414zM4 11a1 1 0 100-2H3a1 1 0 000 2h1z" clipRule="evenodd" />
-                                        </svg>
-                                        <span>Light Mode</span>
-                                    </>
-                                ) : (
-                                    <>
-                                        <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                                            <path d="M17.293 13.293A8 8 0 016.707 2.707a8.001 8.001 0 1010.586 10.586z" />
-                                        </svg>
-                                        <span>Dark Mode</span>
-                                    </>
-                                )}
-                            </button>
-
-                            <button
-                                onClick={() => scrollToSection('contact')}
-                                className="cursor-pointer w-full mt-4 px-6 py-2 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-medium rounded-lg shadow-lg shadow-blue-500/25 transition-all duration-300"
-                            >
-                                Hire Me
-                            </button>
+                        <nav className="hidden items-center gap-1 md:flex" aria-label="Primary">
+                            {navLinks.map((l) => (
+                                <a
+                                    key={l.id}
+                                    href={`#${l.id}`}
+                                    className={`relative rounded-full px-3.5 py-1.5 text-sm transition-colors ${active === l.id ? "text-white" : "text-zinc-400 hover:text-white"}`}
+                                >
+                                    {active === l.id && (
+                                        <motion.span
+                                            layoutId="nav-pill"
+                                            className="absolute inset-0 rounded-full bg-white/10"
+                                            transition={{ type: "spring", stiffness: 400, damping: 32 }}
+                                        />
+                                    )}
+                                    <span className="relative">{l.label}</span>
+                                </a>
+                            ))}
                         </nav>
+
+                        <div className="flex items-center gap-2">
+                            <a
+                                href="#contact"
+                                className="rounded-full bg-white px-4 py-1.5 text-sm font-semibold text-black transition hover:bg-zinc-200"
+                            >
+                                Hire me
+                            </a>
+                            <button
+                                type="button"
+                                aria-label={open ? "Close menu" : "Open menu"}
+                                aria-expanded={open}
+                                onClick={() => setOpen((v) => !v)}
+                                className="grid h-9 w-9 place-items-center rounded-full text-zinc-300 hover:bg-white/10 md:hidden"
+                            >
+                                {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+                            </button>
+                        </div>
                     </div>
-                )}
-            </div>
-        </header>
+
+                    <AnimatePresence>
+                        {open && (
+                            <motion.nav
+                                aria-label="Mobile"
+                                initial={{ opacity: 0, y: -8, scale: 0.98 }}
+                                animate={{ opacity: 1, y: 0, scale: 1 }}
+                                exit={{ opacity: 0, y: -8, scale: 0.98 }}
+                                transition={{ duration: 0.2 }}
+                                className="mt-2 flex flex-col rounded-3xl border border-white/10 bg-black/80 p-2 backdrop-blur-xl md:hidden"
+                            >
+                                {navLinks.map((l) => (
+                                    <a
+                                        key={l.id}
+                                        href={`#${l.id}`}
+                                        onClick={() => setOpen(false)}
+                                        className={`rounded-2xl px-4 py-3 text-sm ${active === l.id ? "bg-white/10 text-white" : "text-zinc-400"}`}
+                                    >
+                                        {l.label}
+                                    </a>
+                                ))}
+                            </motion.nav>
+                        )}
+                    </AnimatePresence>
+                </div>
+            </motion.header>
+        </>
     );
 }
